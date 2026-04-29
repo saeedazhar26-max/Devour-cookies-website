@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Devour Cookies — Since 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fdf6f0;
+    --pink: #e8748a;
+    --dark-pink: #c45a72;
+    --brown: #5c3427;
+    --light-brown: #a0745a;
+    --tan: #d4a882;
+    --blush: #f5ddd5;
+    --soft-pink: #f9eae8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--brown);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 18px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(253,246,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(212,168,130,0.25);
+  }
+  .nav-logo {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.4rem;
+    color: var(--brown);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--pink); }
+  nav ul { list-style: none; display: flex; gap: 32px; }
+  nav ul a {
+    text-decoration: none; font-size: 0.85rem; font-weight: 500;
+    color: var(--light-brown); letter-spacing: 0.08em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--pink); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    background:
+      radial-gradient(ellipse at 20% 30%, rgba(232,116,138,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 70%, rgba(212,168,130,0.15) 0%, transparent 60%),
+      var(--cream);
+    position: relative; overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(92,52,39,0.04) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--blush);
+    color: var(--pink);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    border: 1px solid rgba(232,116,138,0.3);
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.2rem, 9vw, 7rem);
+    line-height: 1;
+    color: var(--brown);
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--pink);
+    display: block;
+  }
+
+  .hero-sub {
+    margin-top: 24px;
+    font-size: 1.05rem;
+    color: var(--light-brown);
+    font-weight: 300;
+    max-width: 400px;
+    line-height: 1.7;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-pills {
+    display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+    margin-top: 32px;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .pill {
+    background: white;
+    border: 1px solid var(--tan);
+    border-radius: 100px;
+    padding: 10px 22px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--brown);
+    display: flex; align-items: center; gap: 7px;
+    box-shadow: 0 2px 12px rgba(92,52,39,0.06);
+  }
+  .pill span { font-size: 1rem; }
+
+  .hero-cta {
+    margin-top: 44px;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: var(--brown);
+    color: white;
+    text-decoration: none;
+    padding: 15px 38px;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 4px 20px rgba(92,52,39,0.25);
+  }
+  .btn-primary:hover { background: var(--pink); transform: translateY(-2px); }
+
+  .btn-secondary {
+    display: inline-block;
+    color: var(--brown);
+    text-decoration: none;
+    padding: 15px 30px;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-left: 12px;
+    border: 1.5px solid var(--tan);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--pink); color: var(--pink); }
+
+  .scroll-hint {
+    position: absolute; bottom: 32px;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: var(--tan); font-size: 0.75rem; letter-spacing: 0.1em;
+    text-transform: uppercase;
+    animation: fadeUp 1s 0.8s ease both;
+  }
+  .scroll-hint::after {
+    content: '';
+    width: 1px; height: 44px;
+    background: linear-gradient(to bottom, var(--tan), transparent);
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 96px 24px; }
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--pink); font-weight: 500; margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.15;
+    color: var(--brown);
+    margin-bottom: 16px;
+  }
+  .section-title em { font-style: italic; color: var(--pink); }
+
+  /* ── ABOUT ── */
+  .about {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-card {
+    background: white;
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 8px 40px rgba(92,52,39,0.08);
+    border: 1px solid var(--blush);
+  }
+  .cookie-emoji-big {
+    font-size: 5rem;
+    display: block;
+    margin-bottom: 16px;
+  }
+  .about-stat {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    color: var(--pink);
+    font-weight: 700;
+  }
+  .about-stat-label {
+    font-size: 0.82rem; color: var(--light-brown); font-weight: 400;
+    letter-spacing: 0.06em;
+  }
+  .about-float {
+    position: absolute; bottom: -20px; right: -20px;
+    background: var(--pink);
+    color: white;
+    border-radius: 16px;
+    padding: 16px 20px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    box-shadow: 0 4px 20px rgba(232,116,138,0.4);
+  }
+  .about-float strong { display: block; font-size: 1.1rem; }
+
+  .about-text p {
+    font-size: 1rem; line-height: 1.8; color: var(--light-brown); margin-bottom: 20px;
+  }
+
+  /* ── MENU ── */
+  .menu-section {
+    background: var(--soft-pink);
+    position: relative; overflow: hidden;
+  }
+  .menu-section::before {
+    content: '🍪';
+    position: absolute; right: -20px; top: 40px;
+    font-size: 12rem; opacity: 0.06; transform: rotate(20deg);
+  }
+  .menu-inner { max-width: 1100px; margin: 0 auto; }
+  .menu-header { text-align: center; margin-bottom: 56px; }
+  .menu-header p { color: var(--light-brown); font-size: 1rem; max-width: 480px; margin: 12px auto 0; }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .cookie-card {
+    background: white;
+    border-radius: 20px;
+    padding: 28px 24px;
+    border: 1px solid var(--blush);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .cookie-card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(92,52,39,0.1); }
+  .cookie-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(to right, var(--pink), var(--tan));
+  }
+  .cookie-icon { font-size: 2.4rem; margin-bottom: 14px; display: block; }
+  .cookie-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--brown);
+    margin-bottom: 6px;
+  }
+  .cookie-desc { font-size: 0.82rem; color: var(--light-brown); line-height: 1.6; margin-bottom: 18px; }
+  .cookie-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--pink);
+    font-weight: 700;
+  }
+  .cookie-price span { font-size: 0.75rem; font-family: 'DM Sans', sans-serif; color: var(--light-brown); font-weight: 400; margin-left: 4px; }
+
+  .menu-note {
+    text-align: center;
+    margin-top: 36px;
+    background: var(--brown);
+    color: white;
+    border-radius: 16px;
+    padding: 20px 24px;
+    font-size: 0.88rem;
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .menu-note strong { color: var(--tan); }
+
+  /* ── SPECIALS ── */
+  .specials-inner { max-width: 1100px; margin: 0 auto; }
+  .specials-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 48px; }
+
+  .special-card {
+    border-radius: 24px;
+    padding: 40px;
+    position: relative; overflow: hidden;
+  }
+  .special-card.eid {
+    background: linear-gradient(135deg, #f5e6d3 0%, #ead5c0 100%);
+    border: 1px solid rgba(212,168,130,0.4);
+  }
+  .special-card.brookie {
+    background: linear-gradient(135deg, #5c3427 0%, #3d1f15 100%);
+    color: white;
+  }
+  .special-label {
+    font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase;
+    font-weight: 500; margin-bottom: 12px; opacity: 0.7;
+  }
+  .special-card.brookie .special-label { color: var(--tan); }
+  .special-card.eid .special-label { color: var(--light-brown); }
+  .special-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; line-height: 1.2; margin-bottom: 12px;
+  }
+  .special-card.brookie .special-name { color: white; }
+  .special-card.eid .special-name { color: var(--brown); }
+  .special-desc { font-size: 0.88rem; line-height: 1.7; margin-bottom: 24px; opacity: 0.8; }
+  .special-price-tag {
+    display: inline-block;
+    background: var(--pink);
+    color: white;
+    border-radius: 100px;
+    padding: 8px 22px;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  /* ── ORDER ── */
+  .order-section {
+    background: var(--brown);
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .order-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .order-section .section-label { color: var(--tan); }
+  .order-section .section-title { color: white; }
+  .order-section .section-title em { color: var(--tan); }
+  .order-sub { color: rgba(255,255,255,0.6); font-size: 1rem; max-width: 400px; margin: 0 auto 44px; }
+
+  .order-options {
+    display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+    max-width: 700px; margin: 0 auto;
+  }
+  .order-btn {
+    display: flex; align-items: center; gap: 12px;
+    padding: 18px 32px; border-radius: 16px;
+    text-decoration: none; font-weight: 500; font-size: 0.95rem;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .order-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+  .order-btn.whatsapp {
+    background: #25D366; color: white;
+  }
+  .order-btn.instagram {
+    background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    color: white;
+  }
+  .order-btn-icon { font-size: 1.3rem; }
+
+  .location-tag {
+    margin-top: 44px;
+    display: inline-flex; align-items: center; gap: 8px;
+    color: rgba(255,255,255,0.5); font-size: 0.85rem;
+  }
+  .location-tag::before { content: '📍'; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #2e1a12;
+    padding: 36px 24px;
+    text-align: center;
+    color: rgba(255,255,255,0.3);
+    font-size: 0.8rem;
+  }
+  footer strong { color: var(--tan); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav ul { display: none; }
+    .about { grid-template-columns: 1fr; gap: 40px; }
+    .specials-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 3rem; }
+    .about-float { display: none; }
+    .menu-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) {
+    .menu-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Devour <span>Cookies</span></a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#specials">Specials</a></li>
+    <li><a href="#order">Order</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge">🍪 Freshly Baked · Halāl Certified</div>
+  <h1>Cookies worth <em>devouring.</em></h1>
+  <p class="hero-sub">Handcrafted crumbl-style cookies baked fresh in Port Shepstone. Order yours today.</p>
+  <div class="hero-pills">
+    <div class="pill"><span>🍫</span> Classic Choc Chip</div>
+    <div class="pill"><span>🍓</span> Red Velvet</div>
+    <div class="pill"><span>🔥</span> Biscoff & White Choc</div>
+    <div class="pill"><span>🥜</span> Pistachio &amp; more</div>
+  </div>
+  <div class="hero-cta">
+    <a href="#menu" class="btn-primary">See the Menu</a>
+    <a href="#order" class="btn-secondary">Order Now</a>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about">
+    <div class="about-visual reveal">
+      <div class="about-card">
+        <span class="cookie-emoji-big">🍪</span>
+        <div class="about-stat">10+</div>
+        <div class="about-stat-label">Flavours available</div>
+        <div style="margin-top:20px; border-top: 1px solid var(--blush); padding-top:20px;">
+          <div class="about-stat" style="font-size:2rem;">R20</div>
+          <div class="about-stat-label">Cookies starting from</div>
+        </div>
+        <div style="margin-top:20px; border-top: 1px solid var(--blush); padding-top:20px;">
+          <div class="about-stat" style="font-size:2rem;">Min 3</div>
+          <div class="about-stat-label">Minimum order (box of 3)</div>
+        </div>
+      </div>
+      <div class="about-float">
+        <strong>100% Halāl 🤍</strong>
+        Every single batch
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <div class="section-label">Our Story</div>
+      <h2 class="section-title">Baked with love, <em>every time.</em></h2>
+      <p>Devour Cookies started in 2025 with one simple goal — to make crumbl-style cookies that are too good to share (but you probably will anyway).</p>
+      <p>Every cookie is made fresh to order, using quality ingredients, and is 100% Halāl. No shortcuts. Just proper, thick, chunky cookies the way they're meant to be.</p>
+      <p>Based in Port Shepstone — DM us or WhatsApp to place your order. We'd love to bake for you. 🍪</p>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="menu-section">
+  <div class="menu-inner">
+    <div class="menu-header reveal">
+      <div class="section-label">Our Menu</div>
+      <h2 class="section-title">Pick your <em>flavour.</em></h2>
+      <p>All cookies baked fresh per order. Minimum order: a box of 3.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="cookie-card reveal">
+        <span class="cookie-icon">🍫</span>
+        <div class="cookie-name">Classic Choc Chip</div>
+        <div class="cookie-desc">The original. Gooey, golden, packed with chocolate chips.</div>
+        <div class="cookie-price">R20 <span>per cookie</span></div>
+      </div>
+      <div class="cookie-card reveal">
+        <span class="cookie-icon">🍫🍫</span>
+        <div class="cookie-name">Double Choc Chip</div>
+        <div class="cookie-desc">Rich chocolate dough loaded with double the chips.</div>
+        <div class="cookie-price">R20 <span>per cookie</span></div>
+      </div>
+      <div class="cookie-card reveal">
+        <span class="cookie-icon">🤍🥜</span>
+        <div class="cookie-name">White Choc & Macadamia</div>
+        <div class="cookie-desc">Creamy white chocolate meets buttery macadamia nuts.</div>
+        <div class="cookie-price">R22 <span>per cookie</span></div>
+      </div>
+      <div class="cookie-card reveal">
+        <span class="cookie-icon">❤️</span>
+        <div class="cookie-name">Red Velvet</div>
+        <div class="cookie-desc">Bold red, velvety texture with a cream cheese swirl.</div>
+        <div class="cookie-price">R25 <span>per cookie</span></div>
+      </div>
+      <div class="cookie-card reveal">
+        <span class="cookie-icon">🔥</span>
+        <div class="cookie-name">S'mores</div>
+        <div class="cookie-desc">Chocolate, marshmallow &amp; graham cracker — campfire in a bite.</div>
+        <div class="cookie-price">R25 <span>per cookie</span></div>
+      </div>
+      <div class="cookie-card reveal">
+        <span class="cookie-icon">🍋</span>
+        <div class="cookie-name">Snickerdoodle</div>
+        <div class="cookie-desc">Soft cinnamon-sugar coated cookie, classic and comforting.</div>
+        <div class="cookie-price">R22 <span>per cookie</span></div>
+      </div>
+      <div class="cookie-card reveal">
+        <span class="cookie-icon">🫙</span>
+        <div class="cookie-name">Nutella</div>
+        <div class="cookie-desc">Hazelnut-filled centre that melts as you bite in.</div>
+        <div class="cookie-price">R25 <span>per cookie</span></div>
+      </div>
+      <div class="cookie-card reveal">
+        <span class="cookie-icon">🍫🍰</span>
+        <div class="cookie-name">Brookies</div>
+        <div class="cookie-desc">Half brownie, half cookie — the best of both worlds.</div>
+        <div class="cookie-price">R23 <span>per cookie</span></div>
+      </div>
+      <div class="cookie-card reveal">
+        <span class="cookie-icon">🍋</span>
+        <div class="cookie-name">Lemon Sugar Cookie</div>
+        <div class="cookie-desc">Zesty lemon glaze on a soft, pillowy sugar cookie base.</div>
+        <div class="cookie-price">R22 <span>per cookie</span></div>
+      </div>
+      <div class="cookie-card reveal">
+        <span class="cookie-icon">🟤</span>
+        <div class="cookie-name">Biscoff & White Choc</div>
+        <div class="cookie-desc">Lotus biscoff swirled with creamy white chocolate. A fan favourite.</div>
+        <div class="cookie-price">R27 <span>per cookie</span></div>
+      </div>
+    </div>
+    <div class="menu-note reveal">
+      <strong>Minimum order:</strong> Box of 3 cookies · DM or WhatsApp to order 🍪
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALS -->
+<section id="specials">
+  <div class="specials-inner">
+    <div class="reveal" style="text-align:center; margin-bottom:8px;">
+      <div class="section-label">Featured</div>
+      <h2 class="section-title">Current <em>Specials</em></h2>
+    </div>
+    <div class="specials-grid">
+      <div class="special-card eid reveal">
+        <div class="special-label">Limited Collection</div>
+        <div class="special-name">Eid Gifting Box 🌙</div>
+        <div class="special-desc">3 crumbl-style cookies beautifully boxed — perfect as an Eid gift. Choose from Tiramisu, Churro, and Salted Caramel.</div>
+        <div class="special-price-tag">R130 per box</div>
+      </div>
+      <div class="special-card brookie reveal">
+        <div class="special-label">Cookie of the Month</div>
+        <div class="special-name">Pistachio Kataifi & White Chocolate 💚</div>
+        <div class="special-desc">Our most unique flavour yet — crispy kataifi pastry meets white chocolate in every bite. Order before it's gone.</div>
+        <div class="special-price-tag">Limited — Order Now</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section id="order" class="order-section">
+  <div class="section-label">Get your cookies</div>
+  <h2 class="section-title">Ready to <em>order?</em></h2>
+  <p class="order-sub">Reach out on WhatsApp or Instagram to place your order. We'll bake it fresh for you!</p>
+  <div class="order-options">
+    <a href="https://wa.me/27638146327" class="order-btn whatsapp" target="_blank">
+      <span class="order-btn-icon">💬</span> Order via WhatsApp
+    </a>
+    <a href="https://instagram.com/devourcookies_" class="order-btn instagram" target="_blank">
+      <span class="order-btn-icon">📸</span> DM on Instagram
+    </a>
+  </div>
+  <div class="location-tag">Port Shepstone, KwaZulu-Natal</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Devour Cookies</strong> · Since 2025 · Port Shepstone · 100% Halāl 🤍<br><br>
+  <span>@devourcookies_ on Instagram</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
